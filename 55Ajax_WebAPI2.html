@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <div id="adPhotoCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+
+            </div>
+            <div class="carousel-inner">
+
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#adPhotoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#adPhotoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+
+
+        <div class="row">
+
+        </div>
+
+
+        <nav id="navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+
+
+            </ul>
+        </nav>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script>
+
+
+        //使用Ajax介接open data 取資料
+        /*  function getDataByAPI() {
+             let Items;
+             $.ajax({
+                 url: 'https://api.kcg.gov.tw/Api/Service/Get/9c8e1450-e833-499c-8320-29b36b7ace5c',
+                 dataType: 'json',
+                 type: 'get',
+                 success: function (resp) {
+                     Items = resp.data.AttractionList.Attractions.Attraction;
+                 }
+             });
+ 
+             return Items;
+         }
+  */
+        //使用Ajax介接open data 取資料
+        function getDataByAPI(callback) {
+            $.ajax({
+                url: 'https://api.kcg.gov.tw/Api/Service/Get/9c8e1450-e833-499c-8320-29b36b7ace5c',
+                dataType: 'json',
+                type: 'get',
+                success: function (resp) {
+                    let Items = resp.data.AttractionList.Attractions.Attraction;
+                    // 資料回來後，把資料傳進 callback 中執行
+                    callback(Items);
+                }
+            });
+        }
+
+        // 呼叫方式：把要做的事情包進函式裡傳過去
+
+        getDataByAPI(function (Items) {
+            //console.log(Items); // 這裡才拿得到資料
+
+            initPagination(Items);
+            getDataList(Items, 1, 20);
+            initCarousel(Items);
+
+
+        });
+
+
+
+        //最底下的頁碼
+
+        function initPagination(Items) {
+            let myData = Items;
+
+            //console.log(myData);
+
+            let pageSize = 20;
+            let pageCount = Math.ceil(myData.length / pageSize);
+            //做pagination
+            for (let i = 1; i <= pageCount; i++) {
+                $('#navigation>ul').append(`<li class="page-item"><button class="page-link" onclick="getDataList(${i},${pageSize})">${i}</button></li>`);
+            }
+        }
+
+
+
+        //最上方的照片輪播
+        function initCarousel(Items) {
+
+            let myData = Items;
+            //console.log(myData);
+
+            //myData.length;//抓有幾筆資料
+
+            //1.把資料按順序丟到陣列裡
+            let arrItem = [];
+            for (let item of myData) {
+                arrItem.push(item.Images.Image.URL);
+            }
+            //console.log(arrItem);
+
+
+            //2.把陣列資料打亂(洗牌)
+            let temp = "";
+            for (let i = 0; i < myData.length; i++) {
+                let r = Math.floor(Math.random() * myData.length);  //隨機抓一個0~n的整數(n是資料數量減1)
+                temp = arrItem[i];
+                arrItem[i] = arrItem[r];
+                arrItem[r] = temp;
+
+                //console.log( Math.random() * myData.length+", ");   //偵錯用
+            }
+            //console.log(arrItem);
+            //3.取出前10筆放到Carousel
+            let photoItem = ``, photoIndicator = ``;
+            for (let i = 0; i < 10; i++) {
+                let a = i == 0 ? "active" : "";
+                photoItem += `
+                            <div class="carousel-item ${a}">
+                                <img src="${arrItem[i]}" class="d-block w-100" alt="...">
+                            </div>
+                        
+                        `;
+                photoIndicator +=
+                    `
+                            <button type="button" data-bs-target="#adPhotoCarousel" data-bs-slide-to="${i}" class="${a}"></button>
+                        `
+
+            }
+
+            $('#adPhotoCarousel .carousel-inner').append(photoItem);
+            $('#adPhotoCarousel .carousel-indicators').append(photoIndicator);
+
+        }
+
+
+
+
+
+        //內容項目的安排
+        function getDataList(Items, page, pageSize) {
+            $('.container>.row').html(`<div class="d-flex justify-content-center mt-3">
+                        <div class="spinner-border fs-1" role="status" style="width: 10rem; height: 10rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        </div>`);
+
+            let myData = Items;
+            //console.log(myData);
+
+            let myItem = "";
+            let item = "";
+
+            //讀資料
+            for (let i = (page - 1) * pageSize; i < page * pageSize; i++) {
+                item = myData[i];
+                myItem += `
+                     <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card h-100 shadow">
+                            <img src="${item.Images.Image.URL}" class="card-img-top" alt="${item.Images.Image.Name}">
+                            <div class="card-body">
+                                <h3 class="card-title fw-bold">${item.AttractionName}</h3>
+                                <p class="card-text">
+                                    <div><i class="bi bi-telephone-fill"></i> ${item.Telephones.Telephone.Tel}</div>
+                                    <div>
+                                        <i class="bi bi-house-door-fill"></i> 
+                                        ${item.PostalAddress.ZipCode}${item.PostalAddress.City}${item.PostalAddress.Town}${item.PostalAddress.StreetAddress} 
+                                         <a href="https://www.google.com/maps/place/${item.PostalAddress.ZipCode}${item.PostalAddress.City}${item.PostalAddress.Town}${item.PostalAddress.StreetAddress}/@${item.PositionLat},${item.PositionLon},17z/" class="text-danger"><i class="bi bi-pin-map"></i></a>
+                                        
+                                    </div>
+                                </p>
+                               
+                            </div>
+                        </div>
+                    </div>
+                    
+                    `
+
+
+            }
+
+            $('.container>.row').html(myItem)
+
+
+
+        }
+
+
+
+    </script>
+
+</body>
+
+</html>

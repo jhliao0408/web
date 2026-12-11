@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="btnFSChange" style="border:5px solid">
+        <button>小</button>
+        <button>中</button>
+        <button>大</button>
+    </div>
+    <div id="news">
+        證交稅豐收「2026普發現金」有望？立委喊勢在必行　財政部長回應了
+        編輯 林昀萱 綜合報導
+        2026年7月23日週四 上午5:40
+        加入為 Google 偏好來源
+
+        （另開新視窗）
+
+
+        170
+        2026是否再度普發1萬是不少人關注的議題，目前普發的相關法律包含「全民支援金」1萬元、《預算法》修法（當稅收賸餘過多應用於普發），進度受到全台關注。立院財政委員會22日審查房屋稅條例修正草案，財政部長莊翠雲也針對是否普發現金做出回應。
+
+        財政部長莊翠雲。（圖／行政院提供)
+        財政部長莊翠雲。（圖／行政院提供)
+        2025年的普發1萬旨在舒緩生活壓力、強化因應美國的關稅；而2026年國民黨立委羅明才等人提案「全民支援金」，每人發放新台幣1萬元，以因應中東戰事造成的通膨。另有國民黨團的《預算法》修法，若當年度稅課收入實徵淨額超過預算數的115％時，賸餘款項應優先用於普發現金。羅明才22日在立院財政委員會質詢時，再度提起普發現金議題。他先詢問去年和今年證交稅收入，莊翠雲表示，2025年實收金額2928億元；2026年截至6月底，實收達3336億元，預估全年可以突破6000億元。羅明才指出，按照稅收金額，政府有能力今年再度普發一萬元。
+
+        廣告
+
+        羅明才表示，社會結構已呈現「K型化」，許多基層民眾正嗷嗷待哺，除了AI、半導體等高科技產業受惠外，許多傳產面臨生存壓力，甚至跌破20年線，因此他主張普發現金強調「普發現金1萬元勢在必行」。對此，莊翠雲表示，政府的財政還得考量到整體韌性、國家建設及舉債因素，要將資源做最妥善的分配，目前已針對中小微企業轉型編列預算協助，並多方支持青年政策。另外，她也說，政府推動減免房屋稅、地價稅，但地方卻表示影響財源「現在卻在發現金」，財政資源得有效運用。
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+    <script>
+        //////////////////////////////////////////////
+        //jQuery的寫法
+        //1.先寫選擇器
+        //2.再呼叫某方法
+        //3.若有參數需傳遞
+
+        // let news = document.getElementById("news");  // jQuery => $('#news')
+        //let btnFSChange = document.getElementById("btnFSChange");  // jQuery => $('#btnFSChange')
+
+
+        /*   $('#news');
+          $('#btnFSChange');
+   */
+
+        /*  btnFSChange.addEventListener('click', function () {
+             console.log(event.target);
+ 
+         }); */
+
+        /*  document.getElementById("btnFSChange").addEventListener('click', function () {
+            console.log(event.target);
+
+        });  */
+
+        $('#btnFSChange').on('mouseover', function () {
+
+
+        });
+
+        $('#btnFSChange').click(function(){
+            console.log(event.target);
+            
+        });
+
+
+        /*   function fontSizeSmall() {
+              news.style.fontSize = '0.7rem'
+          }
+          function fontSizeDefault() {
+              news.style.fontSize = '1rem'
+          }
+          function fontSizeLarge() {
+              news.style.fontSize = '1.5rem'
+          } */
+
+        function fontSizeChange(size) {
+            news.style.fontSize = size
+        }
+
+    </script>
+
+</body>
+
+</html>

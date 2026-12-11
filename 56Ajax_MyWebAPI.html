@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+
+
+    <script>
+
+        $.ajax({
+            type:"Get",
+            url:"https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=CWA-DED988F6-DD50-4D5A-AFE5-94D4038A378B&locationName=%E9%AB%98%E9%9B%84%E5%B8%82",
+            success:function(resp){
+                console.log(resp);
+                
+            }
+
+        });
+
+        
+
+    </script>
+
+</body>
+
+</html>

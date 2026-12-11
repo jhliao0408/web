@@ -1,0 +1,156 @@
+:root {
+
+   --vol-thumb-appearance: none;
+   --vol-thumb-background-color: black;
+   --vol-thumb-width: 50px;
+   --vol-thumb-height: 18px;
+   --vol-thumb-border-radius: 3px;
+
+}
+
+
+#musicPlayer {
+   box-shadow: 0 0 20px black;
+   width: 500px;
+   height: 800px;
+   margin: auto;
+   border-radius: 30px;
+   text-align: center;
+   margin-top: 50px;
+}
+
+#musicPlayer>.btnController>span {
+
+   color: dimgrey;
+   font-size: 3rem;
+   border: 3px solid dimgrey;
+   border-radius: 50%;
+   padding: 10px;
+   cursor: pointer;
+   box-shadow: 1px 1px 5px black;
+}
+
+#musicPlayer>.btnController {
+   margin-top: 30px;
+}
+
+#musicPlayer>.volumeController>input[type="range"] {
+   appearance: none;
+   /*   background-color: rgb(224, 224, 224); */
+   color: red;
+   width: 80%;
+   height: 5px;
+   border: 3px solid black;
+   background-image: linear-gradient(to right, #7c3aed 80%, rgb(224, 224, 224) 80%);
+
+}
+
+#musicPlayer>.volumeController>input[type="range"]::-webkit-slider-thumb {
+   appearance: var(--vol-thumb-appearance);
+   background-color: var(--vol-thumb-background-color);
+   width: var(--vol-thumb-width);
+   height: var(--vol-thumb-height);
+   border-radius: var(--vol-thumb-border-radius);
+}
+
+#musicPlayer>.volumeController>input[type="range"]::-moz-range-thumb {
+   appearance: var(--vol-thumb-appearance);
+   background-color: var(--vol-thumb-background-color);
+   width: var(--vol-thumb-width);
+   height: var(--vol-thumb-height);
+   border-radius: var(--vol-thumb-border-radius);
+}
+
+#musicPlayer hr {
+   margin: 20px 0 20px 0;
+}
+
+#musicList {
+   margin-top: 4px;
+   height: 200px;
+   width: 80%;
+}
+
+/* #musicArea>p {
+   margin: 0;
+   font-size: 13px;
+   color: #888;
+} */
+
+#musicArea {
+   background: #f5f3ff;
+   border-radius: 12px;
+   padding: 12px 16px 16px;
+   width: 93%;
+   margin-bottom: 12px;
+}
+
+#musicArea p {
+   margin: 0 0 8px 0;
+   font-size: 12px;
+   color: #9ca3af;
+   text-align: center;
+   letter-spacing: 0.5px;
+}
+
+#musicList {
+   width: 100%;
+   height: 180px;
+   background: #ffffff;
+   color: #374151;
+   border: 2px dashed #c4b5fd;
+   border-radius: 8px;
+   padding: 6px 4px;
+   font-size: 14px;
+   outline: none;
+   cursor: pointer;
+   transition: border-color 0.2s, background 0.2s;
+   scrollbar-width: thin;
+   scrollbar-color: #c4b5fd #f5f3ff;
+}
+
+#musicList option {
+   padding: 6px 10px;
+   border-radius: 4px;
+}
+
+#musicList option:checked {
+   background: #ddd6fe;
+   color: #4c1d95;
+}
+
+#musicList:hover {
+   border-color: #a78bfa;
+}
+
+#musicList.dragover {
+   border-color: #7c3aed;
+   border-style: solid;
+   background: #ede9fe;
+}
+
+#infoPanel {
+   display: flex;
+   justify-content: center;
+   padding: 8px 0 4px;
+}
+
+#infoPanel{
+   margin-top: 30px;
+}
+#timeInfo {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+   color: #4c1d95;
+   font-family: 'Courier New', monospace;
+   font-size: 1.6rem;
+   font-weight: 600;
+   letter-spacing: 2px;
+   padding: 8px 20px;
+   border-radius: 999px;
+   border: 2px solid #c4b5fd;
+   box-shadow: 0 2px 8px rgba(124, 58, 237, 0.2), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
